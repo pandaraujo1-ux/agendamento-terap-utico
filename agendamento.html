@@ -1,0 +1,296 @@
+// ...existing code...
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #FFF8DC; /* cor de fallback */
+  background-image: url('https://seu-servidor.com/caminho/da-imagem.jpg'); /* suba/cole aqui o link da imagem */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* remova se não quiser efeito fixo */
+  color: #000;
+  margin: 0;
+  padding: 0;
+}
+
+header { text-align: center; padding: 30px 10px; }
+h1 { font-weight: 700; margin-bottom: 5px; }
+h2 { font-family: "Brush Script MT", cursive; font-size: 24px; margin-top: 0; }
+button { background-color: #F4A6B1; color: black; padding: 10px 15px; border-radius: 12px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+button:hover { background-color: #f6b7c5; }
+.menu { display: none; text-align: right; padding: 15px 25px; flex-direction: column; gap: 10px; }
+.menu.active { display: flex; }
+.container { padding: 20px; }
+
+/* fundo sem perder legibilidade: transparente sobre o background */
+.form-section { display: none; background-color: rgba(255,246,212,0.92); border-radius: 15px; padding: 20px; max-width: 800px; margin: 20px auto; box-shadow: 0 4px 8px rgba(0,0,0,0.12); }
+.form-section.active { display: block; }
+
+label { display: block; margin-bottom: 5px; font-weight: bold; }
+input, textarea, select { width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 10px; border: 1px solid #ccc; font-size: 14px; }
+textarea { height: 120px; resize: none; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+th { background-color: #F4A6B1; }
+.hidden { display: none !important; }
+.botao-voltar, .botao-excluir { background-color: #F4A6B1; float: right; margin-bottom: 10px; }
+.botao-excluir { margin-left: 5px; }
+.stars span { cursor: pointer; font-size: 18px; margin: 0 1px; }
+.faltas-btn { padding: 5px 10px; font-size: 14px; }
+.arquivos-salvos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.arquivo-caixa { background-color: #F4A6B1; padding: 10px; border-radius: 12px; min-width: 140px; text-align: center; position: relative; cursor: default; }
+.arquivo-caixa button { position: absolute; top: 3px; right: 3px; padding: 2px 6px; font-size: 12px; border-radius: 8px; }
+
+@media (max-width: 600px) {
+  .menu { align-items: center; }
+  button { width: 100%; }
+  .botao-voltar, .botao-excluir { float: none; width: 100%; margin-bottom: 10px; }
+}
+</style>
+// ...existing code...<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendamento Terapêutico — Lorrana Araújo</title>
+<style>
+body { font-family: 'Poppins', sans-serif; background-color: #FFF8DC; color: #000; margin: 0; padding: 0; }
+header { text-align: center; padding: 30px 10px; }
+h1 { font-weight: 700; margin-bottom: 5px; }
+h2 { font-family: "Brush Script MT", cursive; font-size: 24px; margin-top: 0; }
+button { background-color: #F4A6B1; color: black; padding: 10px 15px; border-radius: 12px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+button:hover { background-color: #f6b7c5; }
+.menu { display: none; text-align: right; padding: 15px 25px; flex-direction: column; gap: 10px; }
+.menu.active { display: flex; }
+.container { padding: 20px; }
+.form-section { display: none; background-color: #FFF6D4; border-radius: 15px; padding: 20px; max-width: 800px; margin: 20px auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+.form-section.active { display: block; }
+label { display: block; margin-bottom: 5px; font-weight: bold; }
+input, textarea, select { width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 10px; border: 1px solid #ccc; font-size: 14px; }
+textarea { height: 120px; resize: none; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+th { background-color: #F4A6B1; }
+.hidden { display: none !important; }
+.botao-voltar, .botao-excluir { background-color: #F4A6B1; float: right; margin-bottom: 10px; }
+.botao-excluir { margin-left: 5px; }
+.stars span { cursor: pointer; font-size: 18px; margin: 0 1px; }
+.faltas-btn { padding: 5px 10px; font-size: 14px; }
+.arquivos-salvos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.arquivo-caixa { background-color: #F4A6B1; padding: 10px; border-radius: 12px; min-width: 140px; text-align: center; position: relative; cursor: default; }
+.arquivo-caixa button { position: absolute; top: 3px; right: 3px; padding: 2px 6px; font-size: 12px; border-radius: 8px; }
+@media (max-width: 600px) {
+  .menu { align-items: center; }
+  button { width: 100%; }
+  .botao-voltar, .botao-excluir { float: none; width: 100%; margin-bottom: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Agendamento Terapêutico</h1>
+<h2>Lorrana Araújo</h2>
+<button id="abrirMenu">Abrir Menu</button>
+</header>
+
+<nav class="menu" id="menuPrincipal">
+  <button onclick="mostrarSecao('agendamento')">Agendamento</button>
+  <button onclick="mostrarSecao('relatorio')">Relatório</button>
+  <button onclick="mostrarSecao('planejamento')">Planejamento</button>
+  <button onclick="mostrarSecao('listaEspera')">Lista de Espera</button>
+  <button onclick="mostrarSecao('pacientesFaltas')">Pacientes & Faltas</button>
+  <button onclick="voltarInicio()">← Voltar</button>
+</nav>
+
+<div class="container">
+
+<!-- AGENDAMENTO -->
+<section id="agendamento" class="form-section">
+  <button class="botao-voltar" onclick="voltarInicio()">← Voltar</button>
+  <h3>Agendamento de Pacientes</h3>
+  <label>Nome:</label><input type="text" id="nomePaciente" placeholder="Digite o nome do paciente">
+  <label>Idade:</label><input type="number" id="idadePaciente" placeholder="Idade">
+  <label>Mãe/Responsável:</label><input type="text" id="responsavelPaciente" placeholder="Nome da mãe ou responsável">
+  <label>Telefone:</label><input type="tel" id="telefonePaciente" placeholder="Telefone">
+  <label>Dia:</label><input type="date" id="diaSessao">
+  <label>Hora:</label><input type="time" id="horaSessao">
+  <label>Período:</label>
+  <select id="periodoSessao"><option value="Manhã">Manhã</option><option value="Tarde">Tarde</option></select>
+  <label>Observações:</label><textarea id="obsSessao" placeholder="Digite observações..."></textarea>
+  <button id="salvarPaciente">Salvar</button>
+  <button id="arquivosAgendamentoBtn">📁 Arquivos Salvos</button>
+  <div class="arquivos-salvos" id="arquivosAgendamento"></div>
+
+  <table id="tabelaPacientes">
+    <thead>
+      <tr>
+        <th>Nome</th><th>Idade</th><th>Responsável</th><th>Telefone</th><th>Dia</th><th>Hora</th><th>Período</th><th>Faltas</th><th>Nota ⭐</th><th>Observações</th><th>Ações</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<!-- RELATÓRIO -->
+<section id="relatorio" class="form-section">
+  <button class="botao-voltar" onclick="voltarInicio()">← Voltar</button>
+  <h3>Relatório</h3>
+  <label>Nome do Paciente:</label><input type="text" id="nomeRelatorio">
+  <label>Relatório:</label><textarea id="textoRelatorio" placeholder="Digite o relatório completo..."></textarea>
+  <button id="salvarRelatorio">Salvar Relatório</button>
+  <button id="arquivosRelatorioBtn">📁 Arquivos Salvos</button>
+  <div class="arquivos-salvos" id="arquivosRelatorio"></div>
+</section>
+
+<!-- PLANEJAMENTO -->
+<section id="planejamento" class="form-section">
+  <button class="botao-voltar" onclick="voltarInicio()">← Voltar</button>
+  <h3>Planejamento Mensal</h3>
+  <label>Título do mês:</label><input type="text" id="tituloPlanejamento" placeholder="Ex: Outubro 2025">
+  <label>Conteúdo:</label><textarea id="textoPlanejamento" placeholder="Escreva aqui o planejamento mensal..."></textarea>
+  <button id="salvarPlanejamento">Salvar Planejamento</button>
+  <button id="arquivosPlanejamentoBtn">📁 Arquivos Salvos</button>
+  <div class="arquivos-salvos" id="arquivosPlanejamento"></div>
+</section>
+
+<!-- LISTA DE ESPERA -->
+<section id="listaEspera" class="form-section">
+  <button class="botao-voltar" onclick="voltarInicio()">← Voltar</button>
+  <h3>Lista de Espera</h3>
+  <label>Nome:</label><input type="text" id="nomeEspera" placeholder="Nome">
+  <label>Idade:</label><input type="number" id="idadeEspera" placeholder="Idade">
+  <label>Telefone:</label><input type="tel" id="telefoneEspera" placeholder="Telefone">
+  <button id="salvarEspera">Salvar na Lista</button>
+  <button id="arquivosEsperaBtn">📁 Arquivos Salvos</button>
+  <div class="arquivos-salvos" id="arquivosEspera"></div>
+</section>
+
+<!-- PACIENTES & FALTAS -->
+<section id="pacientesFaltas" class="form-section">
+  <button class="botao-voltar" onclick="voltarInicio()">← Voltar</button>
+  <h3>Pacientes & Faltas</h3>
+  <table id="tabelaFaltas">
+    <thead>
+      <tr><th>Nome</th><th>Faltas</th><th>Nota ⭐</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<script>
+// === MENU ===
+const menu = document.getElementById("menuPrincipal");
+const abrirMenu = document.getElementById("abrirMenu");
+const secoes = document.querySelectorAll(".form-section");
+abrirMenu.addEventListener("click", ()=>{ abrirMenu.classList.add("hidden"); menu.classList.add("active"); });
+function mostrarSecao(id){ menu.classList.remove("active"); secoes.forEach(s=>s.classList.remove("active")); document.getElementById(id).classList.add("active"); }
+function voltarInicio(){ menu.classList.remove("active"); abrirMenu.classList.remove("hidden"); secoes.forEach(s=>s.classList.remove("active")); }
+
+// === PACIENTES ===
+let pacientes = JSON.parse(localStorage.getItem("pacientes") || "[]");
+const tabela = document.getElementById("tabelaPacientes").querySelector("tbody");
+
+function atualizarTabela(){
+  tabela.innerHTML="";
+  pacientes.forEach((p,i)=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${p.nome}</td><td>${p.idade}</td><td>${p.responsavel}</td><td>${p.telefone}</td><td>${p.dia}</td><td>${p.hora}</td><td>${p.periodo}</td><td><button class="faltas-btn" onclick="adicionarFalta(${i})">➕ ${p.faltas}</button></td><td class="stars">${[1,2,3,4,5].map(n=>`<span onclick="setNota(${i},${n})">${n<=p.nota?'★':'☆'}</span>`).join('')}</td><td><textarea onchange="editarObs(${i},this.value)">${p.obs}</textarea></td><td><button class="botao-excluir" onclick="excluirPaciente(${i})">Excluir</button></td>`;
+    tabela.appendChild(tr);
+  });
+}
+function adicionarFalta(i){ pacientes[i].faltas++; salvarPacientes(); atualizarTabela(); atualizarFaltas(); }
+function setNota(i,n){ pacientes[i].nota=n; salvarPacientes(); atualizarTabela(); atualizarFaltas(); }
+function editarObs(i,v){ pacientes[i].obs=v; salvarPacientes(); }
+function excluirPaciente(i){ if(confirm("Deseja realmente excluir este paciente?")){ pacientes.splice(i,1); salvarPacientes(); atualizarTabela(); atualizarFaltas(); atualizarArquivos("agendamento"); } }
+function salvarPacientes(){ localStorage.setItem("pacientes", JSON.stringify(pacientes)); }
+
+// === SALVAR PACIENTE ===
+document.getElementById("salvarPaciente").addEventListener("click",()=>{
+  const nome=document.getElementById("nomePaciente").value;
+  const idade=document.getElementById("idadePaciente").value;
+  const responsavel=document.getElementById("responsavelPaciente").value;
+  const telefone=document.getElementById("telefonePaciente").value;
+  const dia=document.getElementById("diaSessao").value;
+  const hora=document.getElementById("horaSessao").value;
+  const periodo=document.getElementById("periodoSessao").value;
+  const obs=document.getElementById("obsSessao").value;
+  if(!nome||!idade||!responsavel||!telefone||!dia||!hora){ alert("Preencha todos os campos!"); return; }
+  pacientes.push({nome,idade,responsavel,telefone,dia,hora,periodo,obs,faltas:0,nota:0});
+  salvarPacientes(); atualizarTabela(); atualizarFaltas(); salvarArquivo("agendamento",`${nome} - ${formatarData(dia)} - ${periodo}`);
+  document.getElementById("nomePaciente").value=""; document.getElementById("idadePaciente").value=""; document.getElementById("responsavelPaciente").value="";
+  document.getElementById("telefonePaciente").value=""; document.getElementById("diaSessao").value=""; document.getElementById("horaSessao").value=""; document.getElementById("obsSessao").value="";
+});
+
+// === ARQUIVOS SALVOS ===
+function formatarData(dataStr){
+  const d = new Date(dataStr);
+  return d.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'2-digit', year:'numeric' });
+}
+function salvarArquivo(tipo,nome){ let arr=JSON.parse(localStorage.getItem("arquivos_"+tipo)||"[]"); arr.push(nome); localStorage.setItem("arquivos_"+tipo,JSON.stringify(arr)); atualizarArquivos(tipo);}
+function atualizarArquivos(tipo){
+  const div = document.getElementById("arquivos"+capitalize(tipo));
+  div.innerHTML="";
+  let arr = JSON.parse(localStorage.getItem("arquivos_"+tipo)||"[]");
+  arr.forEach((n,i)=>{
+    const caix=document.createElement("div"); caix.className="arquivo-caixa"; caix.innerText=n;
+    const btn=document.createElement("button"); btn.innerText="x"; btn.onclick=()=>{arr.splice(i,1); localStorage.setItem("arquivos_"+tipo,JSON.stringify(arr)); atualizarArquivos(tipo);}
+    caix.appendChild(btn); div.appendChild(caix);
+  });
+}
+function capitalize(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+// === RELATÓRIO ===
+document.getElementById("salvarRelatorio").addEventListener("click",()=>{
+  const nome=document.getElementById("nomeRelatorio").value;
+  const texto=document.getElementById("textoRelatorio").value;
+  if(!nome||!texto){ alert("Preencha os campos!"); return; }
+  salvarArquivo("relatorio",`${nome} - ${new Date().toLocaleDateString('pt-BR')}`);
+  document.getElementById("nomeRelatorio").value=""; document.getElementById("textoRelatorio").value="";
+});
+
+// === PLANEJAMENTO ===
+document.getElementById("salvarPlanejamento").addEventListener("click",()=>{
+  const titulo=document.getElementById("tituloPlanejamento").value;
+  const texto=document.getElementById("textoPlanejamento").value;
+  if(!titulo||!texto){ alert("Preencha os campos!"); return; }
+  salvarArquivo("planejamento",`${titulo} - ${new Date().toLocaleDateString('pt-BR')}`);
+  document.getElementById("tituloPlanejamento").value=""; document.getElementById("textoPlanejamento").value="";
+});
+
+// === LISTA DE ESPERA ===
+let espera = JSON.parse(localStorage.getItem("listaEspera")||"[]");
+document.getElementById("salvarEspera").addEventListener("click",()=>{
+  const nome=document.getElementById("nomeEspera").value;
+  const idade=document.getElementById("idadeEspera").value;
+  const telefone=document.getElementById("telefoneEspera").value;
+  if(!nome||!idade||!telefone){ alert("Preencha todos os campos!"); return; }
+  espera.push({nome,idade,telefone}); localStorage.setItem("listaEspera",JSON.stringify(espera));
+  salvarArquivo("espera",`${nome} - ${idade} anos`);
+  document.getElementById("nomeEspera").value=""; document.getElementById("idadeEspera").value=""; document.getElementById("telefoneEspera").value="";
+});
+
+// === PACIENTES & FALTAS ===
+function atualizarFaltas(){
+  const tbody=document.getElementById("tabelaFaltas").querySelector("tbody");
+  tbody.innerHTML="";
+  pacientes.forEach(p=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${p.nome}</td><td>${p.faltas}</td><td>${p.nota}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// === BOTÕES ARQUIVOS ===
+document.getElementById("arquivosAgendamentoBtn").addEventListener("click",()=>{ document.getElementById("arquivosAgendamento").classList.toggle("active"); atualizarArquivos("agendamento"); });
+document.getElementById("arquivosRelatorioBtn").addEventListener("click",()=>{ document.getElementById("arquivosRelatorio").classList.toggle("active"); atualizarArquivos("relatorio"); });
+document.getElementById("arquivosPlanejamentoBtn").addEventListener("click",()=>{ document.getElementById("arquivosPlanejamento").classList.toggle("active"); atualizarArquivos("planejamento"); });
+document.getElementById("arquivosEsperaBtn").addEventListener("click",()=>{ document.getElementById("arquivosEspera").classList.toggle("active"); atualizarArquivos("espera"); });
+
+// === INICIALIZAÇÃO ===
+atualizarTabela(); atualizarFaltas();
+atualizarArquivos("agendamento"); atualizarArquivos("relatorio"); atualizarArquivos("planejamento"); atualizarArquivos("espera");
+
+</script>
+</body>
+</html>
